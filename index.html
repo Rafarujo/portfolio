@@ -1,110 +1,227 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio de Design Gráfico</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafarujo — UI/UX, 3D e automação com IA</title>
+<meta name="description" content="Portfólio de Rafarujo: UI/UX, identidade visual, motion, 3D e automação com IA. Interfaces claras que vendem. Búzios, online para todo o Brasil.">
+<style>
+  :root{
+    --bg:#06110A; --surface:#0B1D12; --surface-2:#0E2417;
+    --green:#2FEA7A; --text:#F2FFF6; --muted:#A9C7B4; --line:rgba(47,234,122,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(6,17,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
+  .brand span{color:var(--green)}
+  nav{display:flex;align-items:center;gap:20px;font-size:.95rem}
+  nav a{text-decoration:none;color:var(--muted)}
+  nav a:hover{color:var(--text)}
+  .btn{display:inline-block;background:var(--green);color:#04140A;font-weight:700;text-decoration:none;
+       padding:11px 18px;border-radius:999px;border:1px solid var(--green)}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent;color:var(--green)}
+  nav .btn{padding:8px 14px;color:#04140A}
+  @media(max-width:560px){nav a:not(.btn){display:none}}
+
+  .hero{padding:64px 0 44px}
+  .kicker{color:var(--green);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.03em;max-width:16ch}
+  h1 em{font-style:normal;color:var(--green)}
+  .hero p{color:var(--muted);font-size:1.12rem;max-width:56ch;margin:18px 0 26px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .chips span{border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:.88rem}
+
+  section{padding:36px 0}
+  h2{font-size:1.7rem;letter-spacing:-.02em;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:24px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+        cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;width:100%}
+  .card:hover{border-color:rgba(47,234,122,.45)}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface-2)}
+  .card .info{padding:14px 16px 16px}
+  .card h3{font-size:1.05rem;margin-bottom:4px}
+  .card p{color:var(--muted);font-size:.92rem}
+  .tag{display:inline-block;margin-top:10px;color:var(--green);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+  .about{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .about p{color:var(--muted);max-width:68ch}
+  .about p+p{margin-top:10px}
+
+  .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem;margin-top:24px}
+
+  dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--text);
+         width:min(920px,94vw);max-height:92vh;padding:0;margin:auto}
+  dialog::backdrop{background:rgba(0,0,0,.82)}
+  .dlg-head{position:sticky;top:0;background:rgba(6,17,10,.95);backdrop-filter:blur(8px);
+            display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line)}
+  .dlg-head p{color:var(--muted);font-size:.95rem;margin-top:4px;max-width:60ch}
+  .close{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:999px;
+         width:40px;height:40px;font-size:1.25rem;cursor:pointer;flex:none}
+  .dlg-body{padding:18px;display:grid;gap:14px;overflow-y:auto}
+  .dlg-body img,.dlg-body video{width:100%;height:auto;display:block;border-radius:12px;background:var(--surface-2)}
+</style>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#portfolio">Portfólio</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-            <div class="menu-btn">
-                <div class="menu-btn__burger"></div>
-            </div>
-        </nav>
-    </header>
 
-    <main>
-        <section id="inicio" class="hero fade-in">
-            <div class="background-grid">
-                <div class="grid-row" data-direction="left">
-                    <div class="grid-item"><img src="Regina's/1.png" alt=""></div>
-                    <div class="grid-item"><img src="Amoremaçaí/1.png" alt=""></div>
-                    <div class="grid-item"><img src="Gorilão/1.png" alt=""></div>
-                    <div class="grid-item"><img src="Regina's/2.png" alt=""></div>
-                </div>
-                <div class="grid-row" data-direction="right">
-                    <div class="grid-item"><img src="Beatriz Moura Direirto de Família e Sucessões/1.jpg" alt=""></div>
-                    <div class="grid-item"><img src="Amoremaçaí/2.png" alt=""></div>
-                    <div class="grid-item"><img src="Gorilão/2.png" alt=""></div>
-                    <div class="grid-item"><img src="Regina's/3.png" alt=""></div>
-                </div>
-                <div class="grid-row" data-direction="left">
-                    <div class="grid-item"><img src="Regina's/4.png" alt=""></div>
-                    <div class="grid-item"><img src="Amoremaçaí/3.png" alt=""></div>
-                    <div class="grid-item"><img src="Gorilão/3.png" alt=""></div>
-                    <div class="grid-item"><img src="Regina's/5.png" alt=""></div>
-                </div>
-            </div>
-            <div class="hero-content">
-                <div class="hero-logo">
-                    <img src="Logo.svg" alt="Rafael Araujo - Logo">
-                </div>
-                <h1>Designer Gráfico Criativo</h1>
-                <p>Transformando ideias em designs impressionantes</p>
-                <a href="#portfolio" class="cta-btn">Ver Trabalhos</a>
-            </div>
-        </section>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">Rafarujo<span>.</span></a>
+    <nav>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#sobre">Sobre</a>
+      <a class="btn" href="https://wa.me/5561981811337?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
 
-        <section id="sobre" class="sobre">
-            <h2>Sobre Mim</h2>
-            <div class="sobre-content">
-                <div class="sobre-texto">
-                    <p>Olá! Sou Rafael Araujo, Designer Gráfico formado pelo IESB, com uma trajetória única que combina criatividade e tecnologia. Minha jornada começou na área de TI pela Anhanguera, o que me proporcionou uma perspectiva diferenciada e uma base tecnológica sólida que complementa minha atuação no design.</p>
-                    <p>Especializado em design gráfico, edição de vídeo e motion graphics, trago um olhar inovador para cada projeto. Minha formação híbrida me permite criar soluções que não apenas impressionam visualmente, mas também são tecnicamente eficientes e alinhadas com as demandas do mercado digital.</p>
-                    <p>Movido pela busca constante de aperfeiçoamento e atualização, transformo desafios em oportunidades criativas. Minha abordagem única combina princípios de design com conhecimento técnico, resultando em projetos que se destacam pela inovação e eficácia.</p>
-                    <div class="skills">
-                        <h3>Habilidades</h3>
-                        <div class="skill-tags">
-                            <span>Adobe Photoshop</span>
-                            <span>Adobe Illustrator</span>
-                            <span>Adobe InDesign</span>
-                            <span>UI/UX Design</span>
-                            <span>Web Design</span>
-                            <span>Branding</span>
-                            <span>Motion Graphics</span>
-                            <span>Edição de Vídeo</span>
-                            <span>Design Editorial</span>
-                            <span>Copywriting</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<main class="wrap">
+  <section class="hero" id="inicio">
+    <p class="kicker">UI/UX · 3D · Automação com IA</p>
+    <h1>Interfaces claras que <em>vendem</em>.</h1>
+    <p>Sou Rafarujo, designer em Búzios atendendo online todo o Brasil. Crio interfaces, marcas e motion que o cliente entende em segundos — sem complicar.</p>
+    <div class="actions">
+      <a class="btn" href="#trabalhos">Ver trabalhos</a>
+      <a class="btn ghost" href="https://www.instagram.com/rafarujo.dev/" target="_blank" rel="noopener">@rafarujo.dev</a>
+    </div>
+    <div class="chips">
+      <span>UI/UX</span><span>Identidade visual</span><span>Motion</span><span>3D</span><span>Automação com IA</span>
+    </div>
+  </section>
 
-        <section id="portfolio" class="portfolio">
-            <h2>Meu Portfólio</h2>
-            <div class="portfolio-grid">
-                <!-- Os projetos serão adicionados dinamicamente via JavaScript -->
-            </div>
-        </section>
+  <section id="trabalhos">
+    <h2>Trabalhos</h2>
+    <p class="sub">Toque em um projeto para ver as peças.</p>
+    <div class="grid" id="grid"></div>
+  </section>
 
-        <section id="contato" class="contato">
-            <h2>Entre em Contato</h2>
-            <div class="contato-content">
-                <div class="social-links">
-                    <a href="mailto:rafarujo.design@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a href="#" target="_blank"><i class="fab fa-behance"></i></a>
-                    <a href="https://www.linkedin.com/in/rafael-araújo-8518b7182" target="_blank"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
-        </section>
-    </main>
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <div class="about">
+      <p>Designer com base em tecnologia: uno design gráfico, motion e automação para entregar peças bonitas e funcionais, pensadas para o cliente final entender rápido e agir.</p>
+      <p>Hoje meu foco é UI/UX, 3D e automação com IA para negócios que perdem cliente na espera e na confusão.</p>
+    </div>
+  </section>
 
-    <footer>
-        <p>&copy; 2024 Rafael Araujo. Todos os direitos reservados.</p>
-        <p>Site criado por Rafarujo</p>
-    </footer>
+  <section id="contato">
+    <h2>Vamos conversar?</h2>
+    <p class="sub">Me conta o que você precisa. Respondo no WhatsApp.</p>
+    <div class="contact">
+      <a class="btn" href="https://wa.me/5561981811337?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="https://www.instagram.com/rafarujo.dev/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost" href="mailto:rafarujo.design@gmail.com">E-mail</a>
+    </div>
+  </section>
+</main>
 
-    <script src="script.js"></script>
+<footer>
+  <div class="wrap">© <span id="ano"></span> Rafarujo · Búzios, online para todo o Brasil</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div>
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-desc"></p>
+    </div>
+    <button class="close" id="dlg-close" aria-label="Fechar">×</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<script>
+const projetos = [
+  { titulo:"JK Engenharia", categoria:"Branding",
+    descricao:"Identidade visual para empresa de engenharia e construção civil.",
+    imagens:Array.from({length:19},(_,i)=>"JK Engenharia/("+(i+1)+").png") },
+  { titulo:"Clínica Lora", categoria:"Branding",
+    descricao:"Identidade visual para clínica de psicologia infantil: acolhedora e lúdica.",
+    imagens:Array.from({length:10},(_,i)=>"Clinica Lora/  ("+(i+1)+").png") },
+  { titulo:"Regina's", categoria:"Design editorial",
+    descricao:"Série de designs editoriais.",
+    imagens:[1,2,3,4,5,6].map(n=>"Regina's/"+n+".png") },
+  { titulo:"Amor e Açaí", categoria:"Branding",
+    descricao:"Identidade visual para marca de açaí artesanal.",
+    imagens:[1,2,3,4,5].map(n=>"Amoremaçaí/"+n+".png") },
+  { titulo:"Gorilão Fast Food", categoria:"Branding",
+    descricao:"Identidade visual para fast food.",
+    imagens:[1,2,3].map(n=>"Gorilão/"+n+".png") },
+  { titulo:"Beatriz Moura", categoria:"Branding",
+    descricao:"Identidade visual para advocacia de família e sucessões.",
+    imagens:[1,2].map(n=>"Beatriz Moura Direirto de Família e Sucessões/"+n+".jpg") },
+  { titulo:"Sol Atacadista — História", categoria:"Motion",
+    descricao:"Vídeo institucional sobre a história e os colaboradores da empresa.",
+    video:"Sol Atacadista da Tecnologia/Somos feitos de história.mp4",
+    capa:"Sol Atacadista da Tecnologia/somos-feitos-de-historias.jpg" },
+  { titulo:"Sol Atacadista — Rebranding", categoria:"Motion & branding",
+    descricao:"Renovação da identidade visual do Sol Atacadista da Tecnologia.",
+    video:"Sol Atacadista da Tecnologia - rebranding/Sol Atacadista da Teconologia - Rebranding.mp4",
+    capa:"Sol Atacadista da Tecnologia - rebranding/Sol Atacadista da Teconologia.jpg" }
+];
+
+const grid = document.getElementById("grid");
+const dlg = document.getElementById("dlg");
+const dlgTitle = document.getElementById("dlg-title");
+const dlgDesc = document.getElementById("dlg-desc");
+const dlgBody = document.getElementById("dlg-body");
+
+projetos.forEach((p) => {
+  const card = document.createElement("button");
+  card.className = "card";
+  card.type = "button";
+  const capa = p.capa || p.imagens[0];
+  card.innerHTML =
+    '<img loading="lazy" decoding="async" alt="">' +
+    '<div class="info"><h3></h3><p></p><span class="tag"></span></div>';
+  const img = card.querySelector("img");
+  img.src = encodeURI(capa);
+  img.alt = p.titulo;
+  card.querySelector("h3").textContent = p.titulo;
+  card.querySelector("p").textContent = p.descricao;
+  card.querySelector(".tag").textContent = p.categoria + (p.video ? " · vídeo" : "");
+  card.addEventListener("click", () => abrir(p));
+  grid.appendChild(card);
+});
+
+function abrir(p){
+  dlgTitle.textContent = p.titulo;
+  dlgDesc.textContent = p.descricao;
+  dlgBody.innerHTML = "";
+  if (p.video) {
+    const v = document.createElement("video");
+    v.controls = true;
+    v.preload = "none";
+    v.poster = encodeURI(p.capa);
+    v.src = encodeURI(p.video);
+    dlgBody.appendChild(v);
+  } else {
+    p.imagens.forEach((src) => {
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = p.titulo;
+      img.src = encodeURI(src);
+      dlgBody.appendChild(img);
+    });
+  }
+  dlg.showModal();
+  dlgBody.scrollTop = 0;
+}
+
+document.getElementById("dlg-close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { dlgBody.innerHTML = ""; });
+document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
 </body>
-</html> 
+</html>
