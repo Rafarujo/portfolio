@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rafarujo — UI/UX, 3D e automação com IA</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 <meta name="description" content="Portfólio de Rafarujo: UI/UX, identidade visual, motion, 3D e automação com IA. Interfaces claras que vendem. Búzios, online para todo o Brasil.">
 <style>
   :root{
@@ -18,7 +20,8 @@
 
   header{position:sticky;top:0;z-index:10;background:rgba(6,17,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
+  .brand img{width:30px;height:30px;display:block}
   .brand span{color:var(--green)}
   nav{display:flex;align-items:center;gap:20px;font-size:.95rem}
   nav a{text-decoration:none;color:var(--muted)}
@@ -79,7 +82,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#inicio">Rafarujo<span>.</span></a>
+    <a class="brand" href="#inicio"><img src="logo.svg" alt="Logo Rafarujo" width="30" height="30">Rafarujo<span>.</span></a>
     <nav>
       <a href="#projetos">Projetos no ar</a>
       <a href="#trabalhos">Trabalhos</a>
