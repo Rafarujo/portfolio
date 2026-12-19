@@ -1,0 +1,18 @@
+# Rafarujo
+
+> Designer UI/UX, 3D e automação com IA em Búzios, Região dos Lagos, atendendo online todo o Brasil. Interfaces claras que vendem: design e automação para negócios locais serem entendidos, lembrados e escolhidos.
+
+## Serviços
+- Presença que Vende: site e presença digital para negócio local ser encontrado no Google e recomendado por IA. A partir de R$ 1.500.
+- Atendimento que Responde: automação supervisionada de atendimento no WhatsApp e Instagram para não perder cliente na espera. A partir de R$ 1.200 + R$ 297/mês.
+- Vitrine 3D: peças e tours 3D para apresentar produtos e espaços. A partir de R$ 900 por peça.
+- UI/UX, identidade visual e motion.
+
+## Público
+Pousadas, clínicas, restaurantes e imobiliárias da Região dos Lagos (Búzios, Cabo Frio, Arraial do Cabo, São Pedro da Aldeia e Araruama) e negócios de todo o Brasil, online.
+
+## Contato
+- Portfólio: https://rafarujo.github.io/portfolio/
+- Instagram: https://www.instagram.com/rafarujo.dev/
+- E-mail: rafarujo.design@gmail.com
+- WhatsApp: +55 61 98181-1337
